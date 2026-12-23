@@ -1,0 +1,96 @@
+Craftsman's Village License
+(MIT License with an attribution requirement)
+
+Copyright (c) 2026 xRohrschneiderx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, its graphics and associated documentation files (the
+"Software"), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom
+the Software is furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. Anyone who publishes or distributes the Software, a modified version of it,
+   or substantial portions of its code or graphics must clearly refer to the
+   original mod "Craftsman's Village" by xRohrschneiderx and DragScorpion as
+   the source, with a link to the original project page where possible. This
+   applies equally when only the graphics are used.
+
+   Original project page: https://github.com/xRohrschneiderx/CraftsmansVillage
+
+There are no further restrictions.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+Acknowledgements
+===============================================================================
+
+This addon "Craftsman's Village - Farmer" is by xRohrschneiderx.
+Project page: https://github.com/xRohrschneiderx/CraftsmansVillage-Farmer
+
+It requires the mod "Craftsman's Village" by xRohrschneiderx and DragScorpion
+(same license, see above) and uses its code at runtime.
+
+The following mods are supported by this addon; all of them are optional. None
+of their code or graphics are included in this addon. If installed, their
+items, textures and interfaces are used from the respective mod at runtime.
+All rights to these mods remain with their authors, who are not affiliated
+with and do not endorse this addon. Authors are listed as stated in the
+respective mod files.
+
+Harvested crops:
+- Pam's HarvestCraft: Pamela Collins
+- IndustrialCraft 2: Alblaka, Player, RichardG, Thunderdark, GregoriusT,
+  alexthesax, Drashian, Elementalist, Feanturi, Lurch1985, SirusKing, tahu44,
+  Aroma1997
+  (compiled against its public crop API, ic2.api.crops)
+- Crops NH: C0bra5, GTNH Team; based on AgriCraft by InfinityRaider
+  (GNU LGPL 3.0 or later, original AgriCraft parts MIT License;
+  compiled against its public API, com.gtnewhorizon.cropsnh.api)
+  https://github.com/GTNewHorizons/CropsNH
+
+Containers for villagers:
+- Ender IO (Soul Vial): CrazyPants, tterrag
+- Extra Utilities (Golden Lasso): RWTema
+
+The source repository also contains the Gradle Wrapper (gradlew, gradlew.bat,
+gradle/wrapper), Copyright the original authors, Apache License 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+===============================================================================
+Third-party license: project template / build setup
+(GTNewHorizons ExampleMod1.7.10,
+https://github.com/GTNewHorizons/ExampleMod1.7.10)
+===============================================================================
+
+MIT License
+
+Copyright (c) 2021 Johann Bernhardt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
