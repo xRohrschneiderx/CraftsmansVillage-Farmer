@@ -10,7 +10,7 @@ und lagert alles in der Box.
 ![Erntebereich mit Geisterbloecken](docs/FarmersBox_Bereich.png)
 *Gruene Geisterbloecke zeigen den Rand des Erntebereichs, hier 11x11*
 
-![Fenster der FarmersBox](docs/FarmersBox_Fenster.png)
+![Fenster der FarmersBox](docs/FarmersBox_GUI.png)
 *Das Fenster mit Essensvorrat, Upgrade-Platz, Pfeilen zum Verschieben und Lager*
 
 ## Installation
