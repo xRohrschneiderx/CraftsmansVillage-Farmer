@@ -36,8 +36,4 @@
 dependencies {
     // Haupt-Mod, siehe includeBuild in settings.gradle.kts
     implementation("com.bettertrading:CraftsmansVillage:1.3.2")
-
-    // Unterstuetzte Mods, alle optional. IC2 startet in runClient/runServer mit, CropsNH nicht (braucht ganz GregTech)
-    devOnlyNonPublishable("net.industrial-craft:industrialcraft-2:2.2.828-experimental:dev")
-    compileOnly("com.github.GTNewHorizons:CropsNH:2.0.140:dev") { transitive = false }
 }

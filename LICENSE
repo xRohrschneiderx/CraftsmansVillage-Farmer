@@ -50,18 +50,23 @@ respective mod files.
 
 Harvested crops:
 - Pam's HarvestCraft: Pamela Collins
-- IndustrialCraft 2: Alblaka, Player, RichardG, Thunderdark, GregoriusT,
-  alexthesax, Drashian, Elementalist, Feanturi, Lurch1985, SirusKing, tahu44,
-  Aroma1997
-  (compiled against its public crop API, ic2.api.crops)
-- Crops NH: C0bra5, GTNH Team; based on AgriCraft by InfinityRaider
-  (GNU LGPL 3.0 or later, original AgriCraft parts MIT License;
-  compiled against its public API, com.gtnewhorizon.cropsnh.api)
-  https://github.com/GTNewHorizons/CropsNH
+- Natura: mDiyo, Slime Knights
+- Witchery: Emoniph
+- Thaumcraft: Azanor
+- Thaumic Tinkerer: pixlepix, nekosune
+- Thaumic Bases: Modbder, KryptonCaptain
+- Et Futurum Requiem: ganymedes01, Roadhog360, embeddedt, jss2a98aj, makamys,
+  KryptonCaptain
+- Biomes O' Plenty: Adubbz, Amnet, Forstride, ted80
+- Fether: glowredman
+- Project Red: MrTJP, ChickenBones
 
-Containers for villagers:
+Containers for villagers and recipe parts:
 - Ender IO (Soul Vial): CrazyPants, tterrag
-- Extra Utilities (Golden Lasso): RWTema
+- Extra Utilities (Golden Lasso; also Ender Lily crop): RWTema
+- Crops NH (Crop Manager, GTNH recipe): C0bra5, GTNH Team; based on AgriCraft
+  by InfinityRaider (GNU LGPL 3.0 or later, original AgriCraft parts MIT License)
+  https://github.com/GTNewHorizons/CropsNH
 
 The source repository also contains the Gradle Wrapper (gradlew, gradlew.bat,
 gradle/wrapper), Copyright the original authors, Apache License 2.0:

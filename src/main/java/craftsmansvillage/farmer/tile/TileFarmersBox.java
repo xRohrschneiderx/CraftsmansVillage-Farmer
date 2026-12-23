@@ -95,7 +95,8 @@ public class TileFarmersBox extends TileEntity implements ISidedInventory {
         if (ticks % INPUT_INTERVAL == 0) {
             processInput();
             processUpgrade();
-            eat();
+            // Alles auf einmal, damit der Platz fuer die naechste Lieferung aus Rohren frei wird
+            while (eat());
         }
     }
 
@@ -257,19 +258,24 @@ public class TileFarmersBox extends TileEntity implements ISidedInventory {
         return food;
     }
 
-    /** Fuellt den Tank mit einem Stueck Essen, sobald es ganz hineinpasst. */
-    private void eat() {
+    /** Naehrwert eines Stuecks in Viertelkeulen, 0 fuer alles andere. Zwei Hungerpunkte sind eine Keule. */
+    private static int foodValue(ItemStack s) {
+        if (s == null || !(s.getItem() instanceof ItemFood)) return 0;
+        return ((ItemFood) s.getItem()).func_150905_g(s) * FOOD_PER_SHANK / 2;
+    }
+
+    /** Fuellt den Tank mit einem Stueck Essen, wenn es ganz hineinpasst. */
+    private boolean eat() {
         ItemStack s = slots[FOOD];
-        if (s == null || !(s.getItem() instanceof ItemFood)) return;
-        // Zwei Hungerpunkte sind eine Keule
-        int value = ((ItemFood) s.getItem()).func_150905_g(s) * FOOD_PER_SHANK / 2;
-        if (value <= 0 || food > 0 && food + value > MAX_FOOD) return;
+        int value = foodValue(s);
+        if (value <= 0 || food > 0 && food + value > MAX_FOOD) return false;
         ItemStack rest = s.getItem() instanceof ItemSoup ? new ItemStack(Items.bowl)
             : s.getItem()
                 .getContainerItem(s);
         food = Math.min(MAX_FOOD, food + value);
         decrStackSize(FOOD, 1);
         if (rest != null) storeOrDrop(Collections.singletonList(rest), xCoord, yCoord + 1, zCoord);
+        return true;
     }
 
     // ------------------------------------------------------------ Ernte
@@ -360,6 +366,20 @@ public class TileFarmersBox extends TileEntity implements ISidedInventory {
             && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
     }
 
+    /** Ob dieser Dorfbewohner gerade fuer irgendeine Box arbeitet. */
+    public static boolean isEmployed(EntityVillager v) {
+        EntityAIHarvest work = workOf(v);
+        return work != null && work.shouldExecute();
+    }
+
+    private static EntityAIHarvest workOf(EntityVillager v) {
+        for (Object o : v.tasks.taskEntries) {
+            EntityAITaskEntry entry = (EntityAITaskEntry) o;
+            if (entry.action instanceof EntityAIHarvest) return (EntityAIHarvest) entry.action;
+        }
+        return null;
+    }
+
     public void setWorking(boolean working) {
         this.working = working;
     }
@@ -396,11 +416,7 @@ public class TileFarmersBox extends TileEntity implements ISidedInventory {
 
     /** Nach jedem Laden sind Wesen und Box neue Objekte, die Aufgabe muss dann neu vergeben werden. */
     private void assignWork() {
-        EntityAIHarvest old = null;
-        for (Object o : worker.tasks.taskEntries) {
-            EntityAITaskEntry entry = (EntityAITaskEntry) o;
-            if (entry.action instanceof EntityAIHarvest) old = (EntityAIHarvest) entry.action;
-        }
+        EntityAIHarvest old = workOf(worker);
         if (old != null && old.belongsTo(this)) return;
         if (old != null) worker.tasks.removeTask(old);
         worker.tasks.addTask(EntityAIHarvest.PRIORITY, new EntityAIHarvest(worker, this));
@@ -607,7 +623,8 @@ public class TileFarmersBox extends TileEntity implements ISidedInventory {
     /** Eingang: leere Gefaesse und solche mit einem erwachsenen Dorfbewohner. Dazu Essen und das naechste Upgrade. */
     @Override
     public boolean isItemValidForSlot(int i, ItemStack s) {
-        if (i == FOOD) return s != null && s.getItem() instanceof ItemFood;
+        // Essen ohne Naehrwert wuerde den Platz fuer Trichter und Rohre verstopfen
+        if (i == FOOD) return foodValue(s) > 0;
         if (i == UPGRADE) return ItemFieldUpgrade.tierOf(s) != null && ItemFieldUpgrade.tierOf(s) == getTier().next();
         return i == IN && (TraderCapture.isUsableEmpty(s) || TraderCapture.holdsTrader(s) && holdsVillager(s));
     }

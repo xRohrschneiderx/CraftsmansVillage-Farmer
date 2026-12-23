@@ -16,7 +16,8 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     modid = CraftsmansVillageFarmer.MODID,
     name = CraftsmansVillageFarmer.NAME,
     version = Tags.VERSION,
-    dependencies = "required-after:" + BetterTrading.MODID + "@[1.3.2,);after:harvestcraft;after:IC2;after:cropsnh",
+    dependencies = "required-after:" + BetterTrading.MODID
+        + "@[1.3.2,);after:harvestcraft;after:cropsnh;after:EnderIO;after:dreamcraft",
     acceptedMinecraftVersions = "[1.7.10]")
 public class CraftsmansVillageFarmer {
 

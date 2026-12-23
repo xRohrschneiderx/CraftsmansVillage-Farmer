@@ -17,12 +17,11 @@ public final class CropHandlers {
 
     private CropHandlers() {}
 
-    /** In postInit aufrufen. Die Klassen zu IC2 und CropsNH duerfen nur mit der jeweiligen Mod geladen werden. */
+    /** In postInit aufrufen. */
     public static void init() {
+        HANDLERS.addAll(ModPlants.create());
         HANDLERS.add(new FieldCrops());
         if (Loader.isModLoaded("harvestcraft")) HANDLERS.add(new PamFruits());
-        if (Loader.isModLoaded("IC2")) HANDLERS.add(new Ic2Crops());
-        if (Loader.isModLoaded("cropsnh")) HANDLERS.add(new CropsNhCrops());
     }
 
     private static ICropHandler findRipe(World world, Block block, int x, int y, int z) {

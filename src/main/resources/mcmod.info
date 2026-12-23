@@ -3,7 +3,7 @@
 	"modList": [{
 		"modid": "${modId}",
 		"name": "${modName}",
-		"description": "FarmersBox: a villager harvests trees and fields (vanilla, Pam's HarvestCraft, IC2, Crops NH). Addon for Craftsman's Village.",
+		"description": "FarmersBox: a villager harvests trees and fields (vanilla, Pam's HarvestCraft, Natura, Witchery, Thaumcraft and more). Addon for Craftsman's Village.",
 		"version": "${modVersion}",
 		"mcversion": "${minecraftVersion}",
 		"url": "https://github.com/xRohrschneiderx/CraftsmansVillage-Farmer",
