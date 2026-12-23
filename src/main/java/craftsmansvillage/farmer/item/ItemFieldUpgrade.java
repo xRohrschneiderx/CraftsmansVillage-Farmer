@@ -1,7 +1,6 @@
 package craftsmansvillage.farmer.item;
 
 import java.util.List;
-import java.util.Locale;
 
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -16,7 +15,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import craftsmansvillage.farmer.CraftsmansVillageFarmer;
 import craftsmansvillage.farmer.FieldTier;
 
-/** Vergroessert das Feld einer FarmersBox und wird dabei verbraucht. Schadenswert = Nummer der {@link FieldTier}. */
+/** Vergroessert das Feld einer FarmersBox und wird dabei verbraucht. Schadenswert = {@link FieldTier#id}. */
 public class ItemFieldUpgrade extends Item {
 
     @SideOnly(Side.CLIENT)
@@ -35,26 +34,27 @@ public class ItemFieldUpgrade extends Item {
     /** Die Stufe, auf die dieses Upgrade ausbaut, oder null. */
     public static FieldTier tierOf(ItemStack s) {
         if (s == null || !(s.getItem() instanceof ItemFieldUpgrade)) return null;
-        int damage = s.getItemDamage();
-        return damage > 0 && damage < FieldTier.values().length ? FieldTier.values()[damage] : null;
+        FieldTier tier = FieldTier.byId(s.getItemDamage());
+        return tier == FieldTier.BASE ? null : tier;
     }
 
-    private static String suffix(int damage) {
-        return "_" + FieldTier.byIndex(Math.max(1, damage))
-            .name()
-            .toLowerCase(Locale.ROOT);
+    /** Das Upgrade, das zu dieser Stufe fuehrt. */
+    public ItemStack stack(FieldTier tier) {
+        return new ItemStack(this, 1, tier.id);
     }
 
     @Override
     public String getUnlocalizedName(ItemStack s) {
-        return getUnlocalizedName() + suffix(s.getItemDamage());
+        return getUnlocalizedName() + "_"
+            + FieldTier.byId(s.getItemDamage())
+                .key();
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (int i = 1; i < FieldTier.values().length; i++) list.add(new ItemStack(item, 1, i));
+        for (FieldTier tier : FieldTier.values()) if (tier != FieldTier.BASE) list.add(stack(tier));
     }
 
     @Override
@@ -65,12 +65,12 @@ public class ItemFieldUpgrade extends Item {
         if (tier == null) return;
         lines.add(
             StatCollector.translateToLocalFormatted(getUnlocalizedName() + ".size", tier.fieldSize, tier.fieldSize));
-        FieldTier previous = FieldTier.byIndex(tier.ordinal() - 1);
+        if (tier.addsWorker()) lines.add(StatCollector.translateToLocal(getUnlocalizedName() + ".worker"));
+        FieldTier previous = FieldTier.values()[tier.ordinal() - 1];
         if (previous != FieldTier.BASE) {
             lines.add(
-                StatCollector.translateToLocalFormatted(
-                    getUnlocalizedName() + ".needs",
-                    new ItemStack(this, 1, previous.ordinal()).getDisplayName()));
+                StatCollector
+                    .translateToLocalFormatted(getUnlocalizedName() + ".needs", stack(previous).getDisplayName()));
         }
     }
 
@@ -78,14 +78,15 @@ public class ItemFieldUpgrade extends Item {
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister register) {
         icons = new IIcon[FieldTier.values().length];
-        for (int i = 1; i < icons.length; i++) icons[i] = register.registerIcon(getIconString() + suffix(i));
-        icons[0] = icons[1];
+        for (FieldTier tier : FieldTier.values()) {
+            if (tier != FieldTier.BASE) icons[tier.id] = register.registerIcon(getIconString() + "_" + tier.key());
+        }
+        icons[FieldTier.BASE.id] = icons[FieldTier.IRON.id];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int damage) {
-        return icons[FieldTier.byIndex(damage)
-            .ordinal()];
+        return icons[FieldTier.byId(damage).id];
     }
 }

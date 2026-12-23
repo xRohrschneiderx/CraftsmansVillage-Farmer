@@ -39,4 +39,6 @@ dependencies {
 
     // Optional, nur fuer die Suche nach dem Modnamen
     compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev") { transitive = false }
+    // Optional, nur fuer die Assembler-Rezepte in GT New Horizons
+    compileOnly("com.github.GTNewHorizons:GT5-Unofficial:5.09.54.265:dev") { transitive = false }
 }

@@ -67,11 +67,18 @@ Containers for villagers and recipe parts:
 - Crops NH (Crop Manager, GTNH recipe): C0bra5, GTNH Team; based on AgriCraft
   by InfinityRaider (GNU LGPL 3.0 or later, original AgriCraft parts MIT License)
   https://github.com/GTNewHorizons/CropsNH
+- GregTech 5 Unofficial (assembler and parts, GTNH recipes; compiled against its
+  public API): Gregorius Techneticies, Blood Asp, GTNH Team (GNU LGPL 3.0)
+  https://github.com/GTNewHorizons/GT5-Unofficial
 
 Item search:
 - Not Enough Items: ChickenBones, mitchej123 (compiled against its public API,
   codechicken.nei)
   https://github.com/GTNewHorizons/NotEnoughItems
+
+Inspiration (no code or graphics used):
+- Storage Drawers (series of upgrades and upgrade template): jaquadro
+  https://github.com/jaquadro/StorageDrawers
 
 The source repository also contains the Gradle Wrapper (gradlew, gradlew.bat,
 gradle/wrapper), Copyright the original authors, Apache License 2.0:

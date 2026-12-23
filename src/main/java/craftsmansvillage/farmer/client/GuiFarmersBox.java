@@ -9,7 +9,6 @@ import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.Direction;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
@@ -32,6 +31,8 @@ public class GuiFarmersBox extends GuiContainer {
 
     private static final String KEY = "craftsmansvillagefarmer.farmers_box.";
     private static final int STATUS_X = 82;
+    /** Zahl der Dorfbewohner ueber dem Pfeil zwischen Ein- und Ausgang. */
+    private static final int WORKERS_X = 26, WORKERS_Y = 19, WORKERS_W = 31, WORKERS_H = 16;
     private static final int TANK_X = 34, TANK_Y = ContainerFarmersBox.FOOD_Y, TANK_W = 110, TANK_H = 16;
     private static final int AREA_X = 120, AREA_Y = 67, AREA_W = 48, AREA_H = 13;
     /** Pfeilknoepfe links neben dem Bereichsknopf, in dieser Reihenfolge. */
@@ -147,7 +148,7 @@ public class GuiFarmersBox extends GuiContainer {
     private void drawTank(GuiTheme th, int x, int y) {
         drawRect(x - 1, y - 1, x + TANK_W + 1, y + TANK_H + 1, th.listDark);
         drawRect(x, y, x + TANK_W, y + TANK_H, th.listFill);
-        int filled = TANK_W * c.food / TileFarmersBox.MAX_FOOD;
+        int filled = TANK_W * c.food / c.box.maxFood();
         drawRect(x, y, x + filled, y + TANK_H, TANK_FILL);
         drawRect(x, y, x + filled, y + 3, TANK_SHINE);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
@@ -167,8 +168,16 @@ public class GuiFarmersBox extends GuiContainer {
                 + c.status.name()
                     .toLowerCase(Locale.ROOT));
         fontRendererObj.drawSplitString(status, STATUS_X, 18, xSize - STATUS_X - 6, th.text);
+        String workers = c.workers + "/"
+            + c.box.getTier()
+                .maxWorkers();
+        fontRendererObj.drawString(
+            workers,
+            WORKERS_X + (WORKERS_W - fontRendererObj.getStringWidth(workers)) / 2,
+            WORKERS_Y,
+            th.text);
         String food = new DecimalFormat("0.##").format(c.food / (double) TileFarmersBox.FOOD_PER_SHANK) + " / "
-            + TileFarmersBox.MAX_FOOD / TileFarmersBox.FOOD_PER_SHANK;
+            + c.box.maxFood() / TileFarmersBox.FOOD_PER_SHANK;
         fontRendererObj.drawStringWithShadow(
             food,
             TANK_X + (TANK_W - fontRendererObj.getStringWidth(food)) / 2,
@@ -188,6 +197,8 @@ public class GuiFarmersBox extends GuiContainer {
             drawHoveringText(upgradeHint(), mx, my, fontRendererObj);
         else if (rx >= TANK_X && rx < TANK_X + TANK_W && ry >= TANK_Y && ry < TANK_Y + TANK_H)
             tooltip(mx, my, "tank", "tank_cost");
+        else if (rx >= WORKERS_X && rx < WORKERS_X + WORKERS_W && ry >= WORKERS_Y && ry < WORKERS_Y + WORKERS_H)
+            tooltip(mx, my, "workers", "workers_hint");
         else if (isOverAreaButton(rx, ry)) tooltip(mx, my, "area_hint");
         else if (moveButtonAt(rx, ry) >= 0) tooltip(mx, my, MOVE_KEYS[moveButtonAt(rx, ry)], "move_hint");
     }
@@ -200,9 +211,11 @@ public class GuiFarmersBox extends GuiContainer {
         else lines.add(
             I18n.format(
                 KEY + "upgrade_next",
-                new ItemStack(ModBlocks.fieldUpgrade, 1, next.ordinal()).getDisplayName(),
+                ModBlocks.fieldUpgrade.stack(next)
+                    .getDisplayName(),
                 next.fieldSize,
                 next.fieldSize));
+        if (next != null && next.addsWorker()) lines.add(I18n.format(KEY + "upgrade_worker"));
         return lines;
     }
 

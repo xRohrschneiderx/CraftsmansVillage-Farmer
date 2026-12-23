@@ -5,83 +5,101 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
-import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import craftsmansvillage.farmer.CraftsmansVillageFarmer;
 import craftsmansvillage.farmer.FieldTier;
+import craftsmansvillage.farmer.block.ModBlocks;
 
 /**
- * Rezepte fuer GT New Horizons: die Box mit dem Crop Manager (LV) aus CropsNH, die Upgrades mit den Kondensatoren aus
- * Ender IO. Fehlt eine Zutat, meldet die Methode false und es bleibt beim einfachen Rezept.
+ * Rezepte fuer GT New Horizons, alle im Assembler: die Box mit dem Crop Manager (LV) aus CropsNH, die Upgrades mit
+ * Bauteilen ihrer Spannung (siehe {@link FieldTier#voltage}). Fehlt eine Zutat, meldet die Methode false und es bleibt
+ * beim einfachen Rezept.
  */
 public final class GtnhRecipes {
 
-    private static final String CORE_MOD = "dreamcraft";
+    private static final String CORE_MOD = "dreamcraft", GREGTECH = "gregtech";
     private static final String CROPS_NH_ITEMS = "com.gtnewhorizon.cropsnh.api.CropsNHItemList";
-    private static final String SCREW = "screwSteel", HAMMER = "craftingToolHardHammer",
-        SCREWDRIVER = "craftingToolScrewdriver";
+    private static final String SCREW = "screwSteel", STICK = "stickWood", PLANK = "plankWood";
+    /** Schaltkreise im Erzlexikon von LV bis IV. */
+    private static final String[] CIRCUITS = { "circuitBasic", "circuitGood", "circuitAdvanced", "circuitData",
+        "circuitElite" };
+    private static final int LV = 1;
+    private static final int TEMPLATE_SECONDS = 5, BOX_SECONDS = 10, UPGRADE_SECONDS = 20;
+    /** Loetzinn je Upgrade in mB, ein Barren. */
+    private static final int SOLDER = 144;
 
     private GtnhRecipes() {}
 
     public static boolean isGtnh() {
-        return Loader.isModLoaded(CORE_MOD);
+        return Loader.isModLoaded(CORE_MOD) && Loader.isModLoaded(GREGTECH);
     }
 
     public static boolean addFarmersBox(ItemStack result) {
         ItemStack manager = cropManager();
         if (manager == null) return missing("Crop Manager");
-        if (!hasOres(SCREW, HAMMER, SCREWDRIVER)) return false;
-        GameRegistry.addRecipe(
-            new ShapedOreRecipe(
-                result,
-                "SHS",
-                "PMP",
-                "dCh",
-                'S',
-                SCREW,
-                'H',
-                Items.iron_hoe,
-                'P',
-                "plankWood",
-                'M',
-                manager,
-                'C',
-                Blocks.chest,
-                'd',
-                SCREWDRIVER,
-                'h',
-                HAMMER));
-        return true;
+        if (!hasOres(SCREW, PLANK)) return false;
+        return assemble(
+            result,
+            LV,
+            BOX_SECONDS,
+            0,
+            manager,
+            new ItemStack(Blocks.chest),
+            new ItemStack(Items.iron_hoe),
+            ore(PLANK, 4),
+            ore(SCREW, 4));
     }
 
+    public static boolean addTemplate(ItemStack result) {
+        if (!hasOres(STICK)) return false;
+        return assemble(result, LV, TEMPLATE_SECONDS, 0, new ItemStack(Items.iron_hoe), ore(STICK, 8));
+    }
+
+    /** Stufen mit einem weiteren Dorfbewohner brauchen einen Roboterarm, die anderen nur ein Foerderband. */
     public static boolean addUpgrade(ItemStack result, FieldTier tier) {
-        // Schadenswert 0 = Basic, 1 = Double-Layer, 2 = Octadic: ein Kondensator je Stufe
         Item capacitor = GameRegistry.findItem("EnderIO", "itemBasicCapacitor");
         if (capacitor == null) return missing("Ender IO capacitor");
-        String plate = "plate" + tier.material.replaceFirst("^(ingot|gem)", "");
-        if (!hasOres(plate, SCREW, HAMMER, SCREWDRIVER)) return false;
-        GameRegistry.addRecipe(
-            new ShapedOreRecipe(
+        String circuit = CIRCUITS[tier.voltage - 1];
+        if (!hasOres(tier.plate, SCREW, circuit)) return false;
+        try {
+            ItemStack part = GregTechAssembler.part(tier.voltage, tier.addsWorker());
+            // Basic, Double-Layer, Octadic, Crystalline und Melodic Capacitor entsprechen in GTNH genau LV bis IV
+            return assemble(
                 result,
-                "SPd",
-                "PCP",
-                "hPS",
-                'S',
-                SCREW,
-                'P',
-                plate,
-                'C',
-                new ItemStack(capacitor, 1, tier.ordinal() - 1),
-                'd',
-                SCREWDRIVER,
-                'h',
-                HAMMER));
-        return true;
+                tier.voltage,
+                UPGRADE_SECONDS,
+                SOLDER,
+                new ItemStack(ModBlocks.upgradeTemplate),
+                part,
+                new ItemStack(capacitor, 1, tier.voltage - 1),
+                ore(tier.plate, 4),
+                ore(circuit, 2),
+                ore(SCREW, 4));
+        } catch (LinkageError e) {
+            return incompatible(e);
+        }
     }
 
-    /** Ueber Reflection, weil die Liste Klassen aus GregTech braucht, die es beim Bauen nicht gibt. */
+    private static Object[] ore(String name, int amount) {
+        return new Object[] { name, amount };
+    }
+
+    private static boolean assemble(ItemStack result, int voltage, int seconds, int solder, Object... inputs) {
+        try {
+            return GregTechAssembler.add(result, voltage, seconds, solder, inputs) || missing("Assembler recipe part");
+        } catch (LinkageError e) {
+            return incompatible(e);
+        }
+    }
+
+    private static boolean incompatible(LinkageError e) {
+        CraftsmansVillageFarmer.LOG.warn("This GregTech version is not supported, using the simple recipe", e);
+        return false;
+    }
+
+    /** Ueber Reflection, damit der Crop Manager auch bei Aenderungen an CropsNH nicht den Start verhindert. */
     private static ItemStack cropManager() {
         try {
             Class<?> list = Class.forName(CROPS_NH_ITEMS);

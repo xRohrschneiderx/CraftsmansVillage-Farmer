@@ -5,14 +5,19 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import net.minecraftforge.client.MinecraftForgeClient;
 
 import org.lwjgl.opengl.GL11;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import craftsmansvillage.farmer.tile.PicnicSpot;
 import craftsmansvillage.farmer.tile.TileFarmersBox;
 
-/** Zeigt den Erntebereich: Geisterbloecke auf den aeussersten Feldern, die noch geerntet werden. */
+/**
+ * Zeigt den Tisch fuer die Pause und den Erntebereich: Geisterbloecke auf den aeussersten Feldern, die noch geerntet
+ * werden.
+ */
 @SideOnly(Side.CLIENT)
 public class RenderFarmersBox extends TileEntitySpecialRenderer {
 
@@ -25,6 +30,21 @@ public class RenderFarmersBox extends TileEntitySpecialRenderer {
     @Override
     public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partialTicks) {
         TileFarmersBox box = (TileFarmersBox) te;
+        if (MinecraftForgeClient.getRenderPass() == 1) drawArea(box, x, y, z);
+        else {
+            PicnicSpot spot = box.getPicnic();
+            if (spot == null) return;
+            bindTexture(PicnicTable.TEXTURE);
+            PicnicTable.draw(
+                box.getWorldObj(),
+                spot,
+                x + spot.tableX() - box.xCoord + 0.5D,
+                y + spot.floorY() - box.yCoord,
+                z + spot.tableZ() - box.zCoord + 0.5D);
+        }
+    }
+
+    private static void drawArea(TileFarmersBox box, double x, double y, double z) {
         if (!box.isAreaShown()) return;
 
         float lightX = OpenGlHelper.lastBrightnessX, lightY = OpenGlHelper.lastBrightnessY;

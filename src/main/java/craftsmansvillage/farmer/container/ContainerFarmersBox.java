@@ -19,13 +19,15 @@ public class ContainerFarmersBox extends Container {
     /** Knopf-Nummern fuer {@link #enchantItem}; zu BUTTON_MOVE kommt die Richtung (0 bis 3) dazu. */
     public static final int BUTTON_AREA = 0, BUTTON_MOVE = 1;
 
-    private static final int STATUS_ID = 0, FOOD_ID = 1;
+    private static final int STATUS_ID = 0, FOOD_ID = 1, WORKERS_ID = 2;
 
     public final TileFarmersBox box;
     /** Auf dem Client der zuletzt vom Server gemeldete Zustand. */
     public Status status = Status.EMPTY;
     /** Tankinhalt in Viertelkeulen, ebenso vom Server gemeldet. */
     public int food;
+    /** Zahl der angestellten Dorfbewohner, ebenso. */
+    public int workers;
 
     public ContainerFarmersBox(EntityPlayer player, TileFarmersBox box) {
         this.box = box;
@@ -59,8 +61,10 @@ public class ContainerFarmersBox extends Container {
         super.addCraftingToCrafters(crafter);
         status = box.getStatus();
         food = box.getFood();
+        workers = box.getWorkerCount();
         crafter.sendProgressBarUpdate(this, STATUS_ID, status.ordinal());
         crafter.sendProgressBarUpdate(this, FOOD_ID, food);
+        crafter.sendProgressBarUpdate(this, WORKERS_ID, workers);
     }
 
     @Override
@@ -69,8 +73,10 @@ public class ContainerFarmersBox extends Container {
         Status now = box.getStatus();
         if (now != status) send(STATUS_ID, now.ordinal());
         if (box.getFood() != food) send(FOOD_ID, box.getFood());
+        if (box.getWorkerCount() != workers) send(WORKERS_ID, box.getWorkerCount());
         status = now;
         food = box.getFood();
+        workers = box.getWorkerCount();
     }
 
     private void send(int id, int value) {
@@ -81,6 +87,7 @@ public class ContainerFarmersBox extends Container {
     @SideOnly(Side.CLIENT)
     public void updateProgressBar(int id, int value) {
         if (id == FOOD_ID) food = value;
+        if (id == WORKERS_ID) workers = value;
         if (id == STATUS_ID && value >= 0 && value < Status.values().length) status = Status.values()[value];
     }
 
