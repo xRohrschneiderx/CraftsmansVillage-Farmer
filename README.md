@@ -5,7 +5,13 @@ Addon fuer [Craftsman's Village](https://github.com/xRohrschneiderx/CraftsmansVi
 und lagert alles in der Box.
 
 ![FarmersBox in allen Ausbaustufen](docs/FarmersBox_Stufen.png)
+*Die vier Stufen von links: 11x11, Gold 14x14, Diamant 17x17, Smaragd 21x21, darueber das jeweilige Upgrade*
+
+![Erntebereich mit Geisterbloecken](docs/FarmersBox_Bereich.png)
+*Gruene Geisterbloecke zeigen den Rand des Erntebereichs, hier 11x11*
+
 ![Fenster der FarmersBox](docs/FarmersBox_Fenster.png)
+*Das Fenster mit Essensvorrat, Upgrade-Platz, Pfeilen zum Verschieben und Lager*
 
 ## Installation
 1. [Craftsman's Village](https://github.com/xRohrschneiderx/CraftsmansVillage/releases) ab Version 1.3.2 in den Ordner
