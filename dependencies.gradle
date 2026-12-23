@@ -36,4 +36,7 @@
 dependencies {
     // Haupt-Mod, siehe includeBuild in settings.gradle.kts
     implementation("com.bettertrading:CraftsmansVillage:1.3.2")
+
+    // Optional, nur fuer die Suche nach dem Modnamen
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev") { transitive = false }
 }

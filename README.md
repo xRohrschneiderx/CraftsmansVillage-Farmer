@@ -58,6 +58,8 @@ Pflanzen auf den Stangen von IC2 und Crops NH erntet er nicht.
 - Die Ernte liegt in der Box. Ist das Lager voll, pausiert er.
 - **Trichter und Rohre** arbeiten an allen sechs Seiten: Sie entnehmen nur die Ernte und legen nur Essen ein. Gefaesse
   und Upgrades bleiben unberuehrt. Kommt das Essen aus einer gemischten Kiste, braucht das Rohr einen Filter.
+- In **NEI** findet die Suche nach "Craftsman's Village - Farmer" die Box und alle Upgrades, mit und ohne @ davor. Ohne @
+  braucht es dafuer die NEI-Version von GTNH.
 
 ### Rezepte in GT New Horizons
 Sie ersetzen die einfachen Rezepte, sobald das Modpack erkannt wird (Mod-ID `dreamcraft`). Dazu kommen jeweils
@@ -97,6 +99,7 @@ Alle Rechte liegen bei ihren Autoren, die mit diesem Addon nichts zu tun haben.
 | Project Red | MrTJP, ChickenBones | Lilien |
 | Ender IO | CrazyPants, tterrag | Soul Vial, Kondensatoren fuer die GTNH-Rezepte |
 | Extra Utilities | RWTema | goldenes Lasso, Ender Lily |
+| [Not Enough Items](https://github.com/GTNewHorizons/NotEnoughItems) | ChickenBones, mitchej123 | Suche nach dem Modnamen, ueber die NEI-API |
 
 Das Build-Geruest stammt aus der Vorlage [ExampleMod1.7.10](https://github.com/GTNewHorizons/ExampleMod1.7.10) von
 GTNewHorizons (MIT, Copyright (c) 2021 Johann Bernhardt).

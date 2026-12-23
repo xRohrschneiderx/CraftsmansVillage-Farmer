@@ -68,6 +68,11 @@ Containers for villagers and recipe parts:
   by InfinityRaider (GNU LGPL 3.0 or later, original AgriCraft parts MIT License)
   https://github.com/GTNewHorizons/CropsNH
 
+Item search:
+- Not Enough Items: ChickenBones, mitchej123 (compiled against its public API,
+  codechicken.nei)
+  https://github.com/GTNewHorizons/NotEnoughItems
+
 The source repository also contains the Gradle Wrapper (gradlew, gradlew.bat,
 gradle/wrapper), Copyright the original authors, Apache License 2.0:
 https://www.apache.org/licenses/LICENSE-2.0
